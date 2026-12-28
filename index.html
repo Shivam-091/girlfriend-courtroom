@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="A Little World for Shivani — made with love." />
+  <title>A Little World for Shivani 💗</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb--1"></span>
+    <span class="orb orb--2"></span>
+    <span class="orb orb--3"></span>
+  </div>
+
+  <div class="hearts-field" aria-hidden="true" id="heartsField"></div>
+  <div class="stars-field" aria-hidden="true" id="starsField"></div>
+  <div class="celebration-layer" id="celebrationLayer" aria-hidden="true" hidden></div>
+
+  <main class="app" id="app">
+  <section class="screen screen--active" id="welcome" data-screen="welcome" aria-labelledby="welcome-heading">
+      <h1 class="screen__title" id="welcome-heading">A Little World for Shivani 💗</h1>
+      <p class="eyebrow">One silly boyfriend. One very special girl.</p>
+      <p class="lede">
+        Hey Shivani! 💕 Someone has prepared a tiny adventure just for you. There are hearts to catch, little surprises to discover, and one very sorry boyfriend waiting at the end.
+      </p>
+      <button type="button" class="btn btn--primary" id="enterApology" data-action="goto-apology">
+        Begin your adventure
+        <span class="btn__shine" aria-hidden="true"></span>
+      </button>
+      <p class="made-for">Made with love, just for Shivani.</p>
+    </section>
+
+    <section class="screen" id="apology" data-screen="apology" aria-labelledby="apology-heading" hidden>
+      <p class="eyebrow eyebrow--warm">From my heart</p>
+      <h2 class="screen__title screen__title--soft" id="apology-heading">My apology</h2>
+
+      <article class="letter-card">
+        <div class="letter-card__inner">
+          <p class="letter__greeting">Hey love ❤️</p>
+          <p>I know I promised to return within an hour, but I ended up being 30 minutes late.</p>
+          <p>I know you were waiting for me, and I am genuinely sorry.</p>
+          <p>I never want you to feel that your time doesn't matter to me. You deserve better communication, and I promise to improve.</p>
+          <p class="letter__closing">I have come here today with a humble request for a little mercy. 🥺</p>
+        </div>
+      </article>
+
+      <button type="button" class="btn btn--secondary" id="continueNext" data-action="goto-love-letter">
+        Continue
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </button>
+    </section>
+
+    <section class="screen screen--flow" id="loveLetter" data-screen="loveLetter" aria-labelledby="letter-screen-heading" hidden>
+      <header class="flow-header flow-header--minimal">
+        <button type="button" class="btn-back" data-action="back" aria-label="Back to apology">← Back</button>
+      </header>
+      <p class="eyebrow eyebrow--warm">Secret love letter</p>
+      <h2 class="screen__title screen__title--soft" id="letter-screen-heading">For Shivani 💌</h2>
+      <button type="button" class="envelope" id="envelope" data-action="open-letter" aria-label="Open the sealed envelope">
+        <span class="envelope__flap" aria-hidden="true"></span>
+        <span class="envelope__body" aria-hidden="true"></span>
+        <span class="envelope__seal" aria-hidden="true">♥</span>
+        <span class="envelope__hint">Tap to open</span>
+      </button>
+      <article class="secret-letter" id="secretLetter" hidden>
+        <div class="secret-letter__paper">
+          <p id="typewriterText" class="typewriter-text" aria-live="polite"></p>
+        </div>
+      </article>
+      <button type="button" class="btn btn--secondary" id="letterContinue" data-action="goto-game-intro" hidden>
+        Continue the adventure
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </button>
+    </section>
+
+    <section class="screen screen--game" id="gameIntro" data-screen="gameIntro" aria-labelledby="game-intro-heading" hidden>
+      <div class="game-chrome" aria-label="Game controls">
+        <button type="button" class="btn-back" data-action="back" aria-label="Back to apology">← Back</button>
+        <button type="button" class="game-mute" id="gameMuteBtn" data-action="toggle-mute" aria-pressed="false" aria-label="Mute sounds">
+          <span class="game-mute__on" aria-hidden="true">🔊</span>
+          <span class="game-mute__off" aria-hidden="true">🔇</span>
+        </button>
+      </div>
+      <div class="pixel-panel pixel-panel--hero">
+        <p class="game-eyebrow">Bonus quest</p>
+        <h2 class="game-title" id="game-intro-heading">THE FORGIVENESS QUEST ❤️</h2>
+        <div class="pixel-stage" aria-hidden="true">
+          <span class="pixel-char pixel-char--her">👸</span>
+          <span class="pixel-sparkles">✨♥✨</span>
+          <span class="pixel-char pixel-char--him">🤴</span>
+        </div>
+        <p class="game-lede">Three little levels of love—then the courtroom awaits.</p>
+        <div class="game-quest-progress" aria-label="Quest progress">
+          <span class="game-quest-dot" data-level-dot="1"></span>
+          <span class="game-quest-dot" data-level-dot="2"></span>
+          <span class="game-quest-dot" data-level-dot="3"></span>
+        </div>
+      </div>
+      <button type="button" class="btn btn--pixel" data-action="goto-game-catch">
+        Start quest
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="btn btn--ghost" data-action="game-skip">
+        Skip to the court
+      </button>
+    </section>
+
+    <section class="screen screen--game screen--wide" id="gameCatch" data-screen="gameCatch" aria-labelledby="catch-heading" hidden>
+      <div class="game-chrome">
+        <button type="button" class="btn-back" data-action="back" aria-label="Back">← Back</button>
+        <div class="game-quest-progress game-quest-progress--compact" aria-label="Level 1 of 3">
+          <span class="game-quest-dot game-quest-dot--active"></span>
+          <span class="game-quest-dot"></span>
+          <span class="game-quest-dot"></span>
+        </div>
+        <button type="button" class="game-mute" data-action="toggle-mute" aria-pressed="false" aria-label="Mute sounds">
+          <span class="game-mute__on" aria-hidden="true">🔊</span>
+          <span class="game-mute__off" aria-hidden="true">🔇</span>
+        </button>
+      </div>
+      <div class="pixel-panel">
+        <p class="game-eyebrow">Level 1</p>
+        <h2 class="game-title game-title--sm" id="catch-heading">CATCH MY LOVE</h2>
+        <div class="game-hud">
+          <span class="game-score">Score: <strong id="catchScore">0</strong>/5</span>
+          <span class="game-hud__bar" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="catchProgress">
+            <span class="game-hud__fill" id="catchProgressFill" style="--progress: 0%"></span>
+          </span>
+        </div>
+        <div class="catch-arena pixel-arena" id="catchArena" aria-label="Tap the floating hearts">
+          <p class="catch-arena__hint" id="catchHint">Tap a heart to catch it!</p>
+        </div>
+        <p class="game-toast" id="catchToast" aria-live="polite"></p>
+      </div>
+      <div class="game-actions">
+        <button type="button" class="btn btn--ghost" data-action="game-restart-catch">Restart level</button>
+        <button type="button" class="btn btn--pixel" id="catchContinue" data-action="goto-game-quiz" hidden>
+          Level complete
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <button type="button" class="btn btn--ghost btn--ghost-sm" data-action="game-skip">Skip quest</button>
+    </section>
+
+    <section class="screen screen--game screen--wide" id="gameQuiz" data-screen="gameQuiz" aria-labelledby="quiz-heading" hidden>
+      <div class="game-chrome">
+        <button type="button" class="btn-back" data-action="back" aria-label="Back">← Back</button>
+        <div class="game-quest-progress game-quest-progress--compact" aria-label="Level 2 of 3">
+          <span class="game-quest-dot game-quest-dot--done"></span>
+          <span class="game-quest-dot game-quest-dot--active"></span>
+          <span class="game-quest-dot"></span>
+        </div>
+        <button type="button" class="game-mute" data-action="toggle-mute" aria-pressed="false" aria-label="Mute sounds">
+          <span class="game-mute__on" aria-hidden="true">🔊</span>
+          <span class="game-mute__off" aria-hidden="true">🔇</span>
+        </button>
+      </div>
+      <div class="pixel-panel">
+        <p class="game-eyebrow">Level 2</p>
+        <h2 class="game-title game-title--sm" id="quiz-heading">THE LOVE QUIZ</h2>
+        <p class="game-quiz-meta" id="quizMeta">Question 1 of 3</p>
+        <p class="game-quiz-q" id="quizQuestion"></p>
+        <div class="game-quiz-options" id="quizOptions" role="group"></div>
+        <p class="game-toast" id="quizToast" hidden aria-live="polite"></p>
+      </div>
+      <button type="button" class="btn btn--pixel" id="quizContinue" data-action="game-quiz-next" hidden>
+        Continue
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="btn btn--ghost" data-action="game-restart-quiz">Replay quiz</button>
+      <button type="button" class="btn btn--ghost btn--ghost-sm" data-action="game-skip">Skip quest</button>
+    </section>
+
+    <section class="screen screen--game screen--wide" id="gameMemory" data-screen="gameMemory" aria-labelledby="memory-heading" hidden>
+      <div class="game-chrome">
+        <button type="button" class="btn-back" data-action="back" aria-label="Back">← Back</button>
+        <p class="game-bonus-tag">Bonus</p>
+        <button type="button" class="game-mute" data-action="toggle-mute" aria-pressed="false" aria-label="Mute sounds">
+          <span class="game-mute__on" aria-hidden="true">🔊</span>
+          <span class="game-mute__off" aria-hidden="true">🔇</span>
+        </button>
+      </div>
+      <div class="pixel-panel">
+        <p class="game-eyebrow">Memory match</p>
+        <h2 class="game-title game-title--sm" id="memory-heading">Little Things I Love About Us ❤️</h2>
+        <p class="game-hud game-hud--inline">Pairs: <strong id="memoryPairs">0</strong>/3</p>
+        <div class="memory-grid" id="memoryGrid" role="group" aria-label="Memory cards"></div>
+        <p class="game-toast" id="memoryToast" aria-live="polite"></p>
+      </div>
+      <button type="button" class="btn btn--pixel" id="memoryContinue" data-action="goto-game-door" hidden>
+        Lovely match!
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="btn btn--ghost" data-action="game-restart-memory">Replay</button>
+    </section>
+
+    <section class="screen screen--game" id="gameDoor" data-screen="gameDoor" aria-labelledby="door-heading" hidden>
+      <div class="game-chrome">
+        <button type="button" class="btn-back" data-action="back" aria-label="Back">← Back</button>
+        <div class="game-quest-progress game-quest-progress--compact" aria-label="Level 3 of 3">
+          <span class="game-quest-dot game-quest-dot--done"></span>
+          <span class="game-quest-dot game-quest-dot--done"></span>
+          <span class="game-quest-dot game-quest-dot--active"></span>
+        </div>
+        <button type="button" class="game-mute" data-action="toggle-mute" aria-pressed="false" aria-label="Mute sounds">
+          <span class="game-mute__on" aria-hidden="true">🔊</span>
+          <span class="game-mute__off" aria-hidden="true">🔇</span>
+        </button>
+      </div>
+      <div class="pixel-panel">
+        <p class="game-eyebrow">Level 3</p>
+        <h2 class="game-title game-title--sm" id="door-heading">UNLOCK THE FORGIVENESS DOOR</h2>
+        <button type="button" class="forgiveness-door" id="forgivenessDoor" data-action="game-unlock-door" aria-label="Tap to unlock the forgiveness door">
+          <span class="forgiveness-door__frame" aria-hidden="true"></span>
+          <span class="forgiveness-door__panel" aria-hidden="true"></span>
+          <span class="forgiveness-door__lock" id="doorLock" aria-hidden="true">🔒</span>
+          <span class="forgiveness-door__heart" aria-hidden="true">♥</span>
+        </button>
+        <p class="game-door-prompt" id="doorPrompt">Tap the heart lock to open the door…</p>
+        <p class="game-door-reveal" id="doorReveal" hidden>
+          Every level brought you closer to one thing: knowing how much you mean to me. ❤️
+        </p>
+      </div>
+      <button type="button" class="btn btn--pixel" id="doorContinue" data-action="goto-garden" hidden>
+        Continue
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="btn btn--ghost" data-action="game-replay-quest">Replay quest</button>
+    </section>
+
+    <section class="screen screen--game screen--wide" id="gameGarden" data-screen="gameGarden" aria-labelledby="garden-heading" hidden>
+      <div class="game-chrome">
+        <button type="button" class="btn-back" data-action="back" aria-label="Back">← Back</button>
+        <button type="button" class="game-mute" data-action="toggle-mute" aria-pressed="false" aria-label="Mute sounds">
+          <span class="game-mute__on" aria-hidden="true">🔊</span>
+          <span class="game-mute__off" aria-hidden="true">🔇</span>
+        </button>
+      </div>
+      <div class="pixel-panel pixel-panel--garden">
+        <p class="game-eyebrow">Garden of promises</p>
+        <h2 class="game-title game-title--sm" id="garden-heading">Three Little Promises for Shivani 🌷</h2>
+        <div class="garden-row" id="gardenRow" role="group" aria-label="Promise flowers">
+          <button type="button" class="garden-flower" data-action="garden-flower" data-flower="1" aria-label="Open flower one">
+            <span class="garden-flower__bud">🌷</span>
+            <span class="garden-flower__promise" hidden></span>
+          </button>
+          <button type="button" class="garden-flower" data-action="garden-flower" data-flower="2" aria-label="Open flower two">
+            <span class="garden-flower__bud">🌸</span>
+            <span class="garden-flower__promise" hidden></span>
+          </button>
+          <button type="button" class="garden-flower" data-action="garden-flower" data-flower="3" aria-label="Open flower three">
+            <span class="garden-flower__bud">🌺</span>
+            <span class="garden-flower__promise" hidden></span>
+          </button>
+        </div>
+        <p class="game-garden-summary" id="gardenSummary" hidden>
+          Promises are beautiful, but keeping them matters even more. ❤️
+        </p>
+      </div>
+      <button type="button" class="btn btn--pixel" id="gardenContinue" data-action="goto-mood" hidden>
+        Continue to Court
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </button>
+    </section>
+
+    <section class="screen screen--flow screen--wide" id="mood" data-screen="mood" aria-labelledby="mood-heading" hidden>
+      <header class="flow-header">
+        <button type="button" class="btn-back" data-action="back" aria-label="Go back">← Back</button>
+        <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label="Step 1 of 3">
+          <span class="progress__bar"><span class="progress__fill" style="--progress: 33.33%"></span></span>
+          <span class="progress__label">Step 1 of 3</span>
+        </div>
+      </header>
+
+      <p class="eyebrow eyebrow--warm">Her Honour, Judge Shivani</p>
+      <h2 class="screen__title screen__title--soft" id="mood-heading">The Court of Shivani ❤️</h2>
+      <p class="question">Before we proceed, Your Honour… how angry are you with this guilty boyfriend?</p>
+
+      <div class="choice-list" role="radiogroup" aria-label="Your mood">
+        <button type="button" class="choice-card choice-card--large" data-choice="mood" data-value="little" role="radio" aria-checked="false">
+          <span class="choice-card__label">A little upset</span>
+          <span class="choice-card__emoji" aria-hidden="true">🥺</span>
+        </button>
+        <button type="button" class="choice-card choice-card--large" data-choice="mood" data-value="quite" role="radio" aria-checked="false">
+          <span class="choice-card__label">Quite angry</span>
+          <span class="choice-card__emoji" aria-hidden="true">😒</span>
+        </button>
+        <button type="button" class="choice-card choice-card--large" data-choice="mood" data-value="extreme" role="radio" aria-checked="false">
+          <span class="choice-card__label">Extremely angry</span>
+          <span class="choice-card__emoji" aria-hidden="true">😤</span>
+        </button>
+      </div>
+
+      <p class="ack-banner" id="moodAck" hidden aria-live="polite"></p>
+
+      <button type="button" class="btn btn--secondary" data-action="goto-compensation" id="moodContinue" disabled>
+        Continue
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </button>
+    </section>
+
+    <section class="screen screen--flow screen--wide" id="compensation" data-screen="compensation" aria-labelledby="compensation-heading" hidden>
+      <header class="flow-header">
+        <button type="button" class="btn-back" data-action="back" aria-label="Go back">← Back</button>
+        <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="2" aria-label="Step 2 of 3">
+          <span class="progress__bar"><span class="progress__fill" style="--progress: 66.66%"></span></span>
+          <span class="progress__label">Step 2 of 3</span>
+        </div>
+      </header>
+
+      <p class="eyebrow eyebrow--warm">Restitution</p>
+      <h2 class="screen__title screen__title--soft" id="compensation-heading">Let me make it up to you ❤️</h2>
+      <p class="question question--sub">Choose what your guilty boyfriend should do.</p>
+      <p class="hint">You may select more than one.</p>
+
+      <div class="choice-grid" role="group" aria-label="Compensation options">
+        <button type="button" class="choice-card" data-choice="compensation" data-value="video-call" aria-pressed="false">
+          <span class="choice-card__icon" aria-hidden="true">📹</span>
+          <span class="choice-card__label">An extra-long video call</span>
+        </button>
+        <button type="button" class="choice-card" data-choice="compensation" data-value="movie-date" aria-pressed="false">
+          <span class="choice-card__icon" aria-hidden="true">🎬</span>
+          <span class="choice-card__label">A virtual movie date</span>
+        </button>
+        <button type="button" class="choice-card" data-choice="compensation" data-value="love-letter" aria-pressed="false">
+          <span class="choice-card__icon" aria-hidden="true">💌</span>
+          <span class="choice-card__label">A handwritten love letter</span>
+        </button>
+        <button type="button" class="choice-card" data-choice="compensation" data-value="scrapbook" aria-pressed="false">
+          <span class="choice-card__icon" aria-hidden="true">📔</span>
+          <span class="choice-card__label">A surprise digital scrapbook</span>
+        </button>
+        <button type="button" class="choice-card" data-choice="compensation" data-value="conversation" aria-pressed="false">
+          <span class="choice-card__icon" aria-hidden="true">🗣️</span>
+          <span class="choice-card__label">An uninterrupted conversation</span>
+        </button>
+        <button type="button" class="choice-card" data-choice="compensation" data-value="you-choose" aria-pressed="false">
+          <span class="choice-card__icon" aria-hidden="true">✨</span>
+          <span class="choice-card__label">Choose the next activity</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn btn--secondary" data-action="goto-verdict">
+        Continue
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </button>
+    </section>
+
+    <section class="screen screen--flow screen--wide" id="verdict" data-screen="verdict" aria-labelledby="verdict-heading" hidden>
+      <header class="flow-header">
+        <button type="button" class="btn-back" data-action="back" aria-label="Go back">← Back</button>
+        <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="3" aria-label="Step 3 of 3">
+          <span class="progress__bar"><span class="progress__fill" style="--progress: 100%"></span></span>
+          <span class="progress__label">Step 3 of 3</span>
+        </div>
+      </header>
+
+      <p class="eyebrow eyebrow--warm">Final plea</p>
+      <h2 class="screen__title screen__title--soft" id="verdict-heading">Your Honour, I request a little mercy.</h2>
+      <p class="question question--sub">Can we negotiate those five days?</p>
+
+      <div class="verdict-list" role="radiogroup" aria-label="Verdict">
+        <button type="button" class="verdict-card verdict-card--stern" data-choice="verdict" data-value="5" role="radio" aria-checked="false">
+          <span class="verdict-card__days">5</span>
+          <span class="verdict-card__unit">DAYS</span>
+          <span class="verdict-card__tag">No mercy</span>
+        </button>
+        <button type="button" class="verdict-card verdict-card--partial" data-choice="verdict" data-value="3" role="radio" aria-checked="false">
+          <span class="verdict-card__days">3</span>
+          <span class="verdict-card__unit">DAYS</span>
+          <span class="verdict-card__tag">Partial mercy</span>
+        </button>
+        <button type="button" class="verdict-card verdict-card--mercy" data-choice="verdict" data-value="2" role="radio" aria-checked="false">
+          <span class="verdict-card__days">2</span>
+          <span class="verdict-card__unit">DAYS</span>
+          <span class="verdict-card__tag">Full mercy</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen screen--flow screen--showcase" id="verdictResult" data-screen="verdictResult" aria-labelledby="result-heading" hidden>
+      <header class="flow-header flow-header--minimal">
+        <button type="button" class="btn-back" data-action="back" aria-label="Go back to verdict options">← Back</button>
+      </header>
+
+      <div class="verdict-reveal" id="verdictReveal">
+        <p class="eyebrow eyebrow--warm">The court has spoken</p>
+        <h2 class="screen__title screen__title--soft" id="result-heading">Verdict delivered</h2>
+        <p class="verdict-honour" id="verdictHonour">Her Honour Shivani has spoken! ❤️</p>
+        <div class="verdict-stamp" id="verdictStamp" aria-live="polite">
+          <span class="verdict-stamp__seal" aria-hidden="true"></span>
+          <div class="verdict-stamp__body">
+            <span class="verdict-stamp__days" id="resultDays"></span>
+            <span class="verdict-stamp__line" id="resultTagline"></span>
+          </div>
+        </div>
+        <p class="lede lede--center verdict-reveal__note" id="resultNote"></p>
+        <p class="final-romantic" id="resultRomantic">
+          Distance keeps us apart, but I never want my actions to make you feel unimportant. You deserve my time, attention and honesty.
+        </p>
+      </div>
+
+      <div class="verdict-actions" role="region" aria-label="Verdict actions">
+        <button type="button" class="btn btn--primary btn--whatsapp" id="whatsappBtn" data-action="whatsapp">
+          Send verdict on WhatsApp
+          <span class="btn__shine" aria-hidden="true"></span>
+        </button>
+        <p class="hint hint--privacy">Only your verdict is included in the message. Nothing is saved on this site.</p>
+        <button type="button" class="btn btn--secondary btn--trophy-cta" data-action="goto-trophy">
+          Claim your trophy
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen screen--flow screen--dream" id="trophy" data-screen="trophy" aria-labelledby="trophy-heading" hidden>
+      <header class="flow-header flow-header--minimal">
+        <button type="button" class="btn-back" data-action="back" aria-label="Back">← Back</button>
+      </header>
+      <div class="trophy-panel" id="trophyPanel">
+        <p class="eyebrow eyebrow--warm">Achievement unlocked</p>
+        <h2 class="screen__title screen__title--soft" id="trophy-heading">Congratulations, Shivani!</h2>
+        <p class="trophy-sub">You've completed the Forgiveness Quest!</p>
+        <p class="trophy-award" id="trophyAward"></p>
+        <p class="trophy-icon" aria-hidden="true">🏆</p>
+        <div class="trophy-sparkle" aria-hidden="true">✨🏆✨</div>
+      </div>
+      <button type="button" class="btn btn--primary btn--surprise" data-action="goto-finale">
+        One more surprise
+        <span class="btn__shine" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="btn btn--ghost" data-action="replay-adventure">Replay adventure</button>
+    </section>
+
+    <section class="screen screen--flow screen--dream" id="finale" data-screen="finale" aria-labelledby="finale-heading" hidden>
+      <header class="flow-header flow-header--minimal">
+        <button type="button" class="btn-back" data-action="back" aria-label="Back">← Back</button>
+      </header>
+      <div class="finale-card">
+        <h2 class="screen__title screen__title--soft" id="finale-heading">For you, Shivani ❤️</h2>
+        <div class="finale-letter">
+          <p>Shivani, no matter what the verdict says, you will always be someone incredibly special to me.</p>
+          <p>I know love is not just about saying beautiful things. It's about showing up, keeping promises, respecting your time and making you feel valued.</p>
+          <p>I'm sorry I kept you waiting. I hope I can make you smile again.</p>
+          <p>Distance may keep us apart sometimes, but I never want my actions to make you feel unimportant.</p>
+          <p>You deserve my time, attention, honesty and love.</p>
+          <p class="finale-sign">With all my love,<br />Your guilty boyfriend ❤️</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn--primary" id="hugBtn" data-action="virtual-hug">
+        One Last Hug? 🤗
+      </button>
+      <div class="hug-reveal" id="hugReveal" hidden aria-live="polite">
+        <span class="hug-ring" aria-hidden="true"></span>
+        <span class="hug-emoji" aria-hidden="true">🤗</span>
+        <span class="hug-heart" aria-hidden="true">❤️</span>
+        <p>Sending you the biggest virtual hug, Shivani! ❤️</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
